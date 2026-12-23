@@ -1,7 +1,7 @@
 [project]
 name = "selfwhisper"
 version = "0.1.0"
-description = "Local push-to-talk dictation for Omarchy (Hyprland) and Windows"
+description = "Press a key, speak, and your words are written. Private dictation that runs on your own computer."
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.11,<3.14"

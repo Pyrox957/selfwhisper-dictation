@@ -24,7 +24,7 @@ autostart = true
 # ersetzt klanglich ähnliche Wörter durch diese Schreibweise; Whisper bekommt sie als Hotwords. Parakeet und Cohere selbst
 # kennen keine Wortliste.
 vocabulary = [
-    "Claude", "Obsidian", "Ollama", "OpenCode", "Qwen", "Perplexity", "WSL", "Omarchy", "Hyprland", "Worktree", "Subagents",
+    "Claude", "ChatGPT", "GitHub", "LinkedIn", "Obsidian", "OneNote", "PowerPoint", "WhatsApp",
 ]
 
 [audio]
