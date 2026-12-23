@@ -1,0 +1,33 @@
+[project]
+name = "selfwhisper"
+version = "0.1.0"
+description = "Local push-to-talk dictation for Omarchy (Hyprland) and Windows"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "onnx-asr[cpu,hub]>=0.12.0",
+    "faster-whisper>=1.2.1",
+    "soundcard>=0.4.6; sys_platform == 'win32'",
+    "webrtcvad-wheels>=2.0.14",
+    "pynput>=1.8.2; sys_platform == 'win32'",
+    "pystray>=0.19.5; sys_platform == 'win32'",
+    "pillow>=12.0",
+    "pywin32>=312; sys_platform == 'win32'",
+    "tomlkit>=0.13",
+    "numpy>=1.26",
+    "transcribe-cpp>=0.6.0",
+]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.uv]
+# Projekt nicht installieren: Python 3.11 liest .pth-Dateien unter Windows mit der ANSI-Codepage. Enthält der
+# Projektpfad Umlaute, zeigt die editable-.pth von uv/hatch ins Leere. Stattdessen legt setup.cmd eine .pth mit
+# relativem Pfad auf src/ an; so funktionieren `python -m selfwhisper` und der Autostart (pythonw -m selfwhisper).
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=SelfWhisper
+GenericName=Diktat
+Comment=Lokales Diktat: Einstellungen und Verlauf
+Exec=selfwhisper gui
+Icon=selfwhisper
+Categories=Utility;AudioVideo;
+Keywords=Diktat;Sprache;Whisper;Mikrofon;
+StartupWMClass=de.selfwhisper.App

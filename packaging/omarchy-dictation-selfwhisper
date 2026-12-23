@@ -1,0 +1,13 @@
+#!/bin/bash
+
+# omarchy:summary=Record dictation using SelfWhisper
+# omarchy:args=<start|stop|toggle>
+
+case "${1:-}" in
+start | toggle) exec selfwhisper "$1" ;;
+stop) selfwhisper stop 2>/dev/null || true ;; # ein beendeter Dienst nimmt nichts auf
+*)
+  echo "Usage: omarchy dictation selfwhisper <start|stop|toggle>" >&2
+  exit 1
+  ;;
+esac

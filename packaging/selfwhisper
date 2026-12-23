@@ -1,0 +1,29 @@
+#!/usr/bin/python3 -Es
+"""SelfWhisper steuern: selfwhisper [gui|press|release|toggle|start|stop|cancel|status|service]"""
+import json
+import os
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+LINUX = ROOT / "src" / "selfwhisper" / "linux"
+cmd = sys.argv[1] if len(sys.argv) > 1 else "gui"
+if cmd == "gui":
+    os.execv("/usr/bin/python3", ["python3", str(LINUX / "gui.py")])
+if cmd == "service":
+    os.environ["PYTHONPATH"] = str(ROOT / "src")
+    python = str(ROOT / ".venv/bin/python")  # voller Pfad als argv[0], sonst findet Python die venv nicht
+    os.execv(python, [python, "-m", "selfwhisper.linux.service"])
+if cmd not in ("press", "release", "toggle", "start", "stop", "cancel", "status"):
+    sys.exit(__doc__)
+sys.path.insert(0, str(LINUX))
+import ipc  # noqa: E402
+
+try:
+    reply = ipc.request(cmd)
+except (OSError, RuntimeError) as e:
+    if cmd in ("press", "start", "toggle"):
+        os.system("notify-send -a SelfWhisper SelfWhisper 'Der Dienst läuft nicht. Fenster öffnen: selfwhisper'")
+    sys.exit(f"SelfWhisper: {e}")
+if cmd == "status":
+    print(json.dumps(reply, ensure_ascii=False))

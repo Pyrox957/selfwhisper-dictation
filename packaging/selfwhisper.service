@@ -1,0 +1,13 @@
+[Unit]
+Description=SelfWhisper Diktat
+After=graphical-session.target pipewire.service
+PartOf=graphical-session.target
+
+[Service]
+ExecStart=%h/.local/bin/selfwhisper service
+Restart=on-failure
+RestartSec=3
+UMask=0077
+
+[Install]
+WantedBy=graphical-session.target
